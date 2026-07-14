@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopKart — Your Premium Shopping Destination</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <a class="navbar-brand" onclick="navigateTo('home')" style="cursor:pointer">ShopKart<span>.</span></a>
+
+  <ul class="nav-links">
+    <li><a data-nav="home" onclick="navigateTo('home')" class="active">🏠 Home</a></li>
+    <li><a data-nav="orders" onclick="navigateTo('orders')">📦 Orders</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <button class="cart-btn" onclick="openCart()">
+      🛒 Cart
+      <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+    </button>
+
+    <button class="btn-login" id="loginBtn" onclick="showLogin()">Login / Sign Up</button>
+
+    <div class="user-menu" id="userMenu" style="display:none">
+      <div class="user-avatar" id="userAvatar" onclick="toggleDropdown()">U</div>
+      <div class="dropdown-menu" id="userDropdown">
+        <div class="dropdown-item" onclick="navigateTo('orders'); closeDropdown()">📦 My Orders</div>
+        <div class="dropdown-item" onclick="closeDropdown()">👤 My Profile</div>
+        <div id="adminMenuItem" class="dropdown-item" onclick="navigateTo('admin'); closeDropdown()" style="display:none">⚙️ Admin Panel</div>
+        <div class="dropdown-divider"></div>
+        <div class="dropdown-item danger" onclick="doLogout()">🚪 Logout</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== PAGES ===== -->
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <!-- Hero Slider -->
+  <div class="hero-slider" id="heroSlider"></div>
+
+  <!-- Browse Products -->
+  <div class="section">
+    <h2 class="section-title">Browse Products</h2>
+    <p class="section-sub">Discover our curated collection of premium products</p>
+    <div class="category-filters" id="categoryFilters"></div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+
+  <!-- Features Strip -->
+  <div style="background:var(--secondary);padding:32px 40px">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1200px;margin:0 auto;text-align:center">
+      <div style="color:#fff">
+        <div style="font-size:32px;margin-bottom:8px">🚚</div>
+        <div style="font-weight:600;margin-bottom:4px">Free Delivery</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.5)">On orders above ₹499</div>
+      </div>
+      <div style="color:#fff">
+        <div style="font-size:32px;margin-bottom:8px">🔄</div>
+        <div style="font-weight:600;margin-bottom:4px">Easy Returns</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.5)">30-day return policy</div>
+      </div>
+      <div style="color:#fff">
+        <div style="font-size:32px;margin-bottom:8px">🔒</div>
+        <div style="font-weight:600;margin-bottom:4px">Secure Payment</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.5)">100% secure checkout</div>
+      </div>
+      <div style="color:#fff">
+        <div style="font-size:32px;margin-bottom:8px">💬</div>
+        <div style="font-weight:600;margin-bottom:4px">24/7 Support</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.5)">Always here to help</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-brand">ShopKart<span>.</span></div>
+    <p>© 2025 ShopKart. All rights reserved. Made with ❤️ for the best shopping experience.</p>
+  </div>
+</div>
+
+<!-- ORDERS PAGE -->
+<div class="page" id="page-orders">
+  <div class="orders-container">
+    <div style="margin-bottom:28px">
+      <h1 style="font-family:'Playfair Display',serif;font-size:32px;color:var(--secondary)">📦 My Orders</h1>
+      <p style="color:#aaa;font-size:14px;margin-top:6px">Track and manage all your orders</p>
+    </div>
+    <div id="ordersContent"></div>
+  </div>
+</div>
+
+<!-- CHECKOUT PAGE -->
+<div class="page" id="page-checkout">
+  <div class="checkout-container">
+    <h1 style="font-family:'Playfair Display',serif;font-size:32px;color:var(--secondary);margin-bottom:24px">🛍️ Checkout</h1>
+
+    <!-- Step Indicator -->
+    <div class="checkout-steps" id="checkoutSteps">
+      <div class="step active">
+        <div class="step-num">1</div>
+        <div class="step-label">📍 Address</div>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-label">💳 Payment</div>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-label">📋 Review</div>
+      </div>
+    </div>
+
+    <div class="checkout-grid">
+      <div id="checkoutMain"></div>
+      <div id="checkoutSidebar"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS PAGE -->
+<div class="page" id="page-success">
+  <div class="success-container" id="successContent"></div>
+</div>
+
+<!-- ADMIN PAGE -->
+<div class="page" id="page-admin">
+  <div class="admin-layout">
+    <div class="admin-sidebar">
+      <h3>Navigation</h3>
+      <nav class="admin-nav">
+        <a data-admin="dashboard" onclick="switchAdminView('dashboard')" class="active">📊 Dashboard</a>
+        <a data-admin="products" onclick="switchAdminView('products')">📦 Products</a>
+        <a onclick="navigateTo('home')">🏠 View Store</a>
+      </nav>
+    </div>
+    <div class="admin-content" id="adminContent"></div>
+  </div>
+</div>
+
+<!-- ===== CART DRAWER ===== -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h2>🛒 Shopping Cart</h2>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty">
+      <span class="cart-empty-icon">🛒</span>
+      <h3 style="color:#555;margin-bottom:8px">Your cart is empty</h3>
+      <p>Add products to get started!</p>
+    </div>
+  </div>
+  <div class="order-summary" id="orderSummary"></div>
+</div>
+
+<!-- Cart Backdrop -->
+<div id="cartBackdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.3);z-index:2999;display:none" onclick="closeCart()"></div>
+
+<!-- ===== MODALS ===== -->
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="loginModalTitle">Welcome Back 👋</div>
+      <button class="modal-close" onclick="hideLogin()">✕</button>
+    </div>
+
+    <!-- Login Form -->
+    <div id="loginForm">
+      <div class="demo-creds">
+        <strong>🧪 Demo Credentials:</strong>
+        User: <code>user@shopkart.com</code> / <code>user123</code><br>
+        Admin: <code>admin@shopkart.com</code> / <code>admin123</code>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" id="loginEmail" class="form-control" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" id="loginPassword" class="form-control" placeholder="••••••••"
+               onkeypress="if(event.key==='Enter') doLogin()">
+      </div>
+      <button class="btn-primary" onclick="doLogin()">Login →</button>
+      <div class="auth-switch">New to ShopKart? <a onclick="showRegisterForm()">Create account</a></div>
+    </div>
+
+    <!-- Register Form -->
+    <div id="registerForm" style="display:none">
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input type="text" id="regName" class="form-control" placeholder="John Doe">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" id="regEmail" class="form-control" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" id="regPassword" class="form-control" placeholder="Min 6 characters"
+               onkeypress="if(event.key==='Enter') doRegister()">
+      </div>
+      <button class="btn-primary" onclick="doRegister()">Create Account →</button>
+      <div class="auth-switch">Already have an account? <a onclick="showLoginForm()">Login</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Product Details</div>
+      <button class="modal-close" onclick="closeProductModal()">✕</button>
+    </div>
+    <div id="productModalContent"></div>
+  </div>
+</div>
+
+<!-- ADD ADDRESS MODAL -->
+<div class="modal-overlay" id="addAddressModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">📍 Add New Address</div>
+      <button class="modal-close" onclick="document.getElementById('addAddressModal').classList.remove('show')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Full Name</label>
+      <input type="text" id="newAddrName" class="form-control" placeholder="Recipient name">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Address Line 1</label>
+      <input type="text" id="newAddrLine1" class="form-control" placeholder="Street, Area">
+    </div>
+    <div class="form-group">
+      <label class="form-label">City, State, Pincode</label>
+      <input type="text" id="newAddrLine2" class="form-control" placeholder="Chennai, TN 600001">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Phone Number</label>
+      <input type="tel" id="newAddrPhone" class="form-control" placeholder="9876543210">
+    </div>
+    <button class="btn-primary" onclick="saveNewAddress()">Save Address</button>
+  </div>
+</div>
+
+<!-- ADD/EDIT PRODUCT MODAL (Admin) -->
+<div class="modal-overlay" id="addProductModal">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-header">
+      <div class="modal-title">📦 Add / Edit Product</div>
+      <button class="modal-close" onclick="document.getElementById('addProductModal').classList.remove('show')">✕</button>
+    </div>
+    <form id="addProductForm" onsubmit="return false">
+      <div class="form-group">
+        <label class="form-label">Product Name *</label>
+        <input type="text" id="prodName" class="form-control" placeholder="e.g. iPhone 15 Pro Max">
+      </div>
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label class="form-label">Category *</label>
+          <select id="prodCategory" class="form-control">
+            <option value="electronics">Electronics</option>
+            <option value="fashion">Fashion</option>
+            <option value="food">Food & Drinks</option>
+            <option value="sports">Sports</option>
+            <option value="toys">Toys</option>
+            <option value="home">Home & Kitchen</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Badge</label>
+          <select id="prodBadge" class="form-control">
+            <option value="">None</option>
+            <option value="new">New</option>
+            <option value="hot">Hot</option>
+            <option value="sale">Sale</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label class="form-label">Selling Price (₹) *</label>
+          <input type="number" id="prodPrice" class="form-control" placeholder="24999">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Original Price (₹)</label>
+          <input type="number" id="prodOriginalPrice" class="form-control" placeholder="29999">
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label class="form-label">Rating (1-5)</label>
+          <input type="number" id="prodRating" class="form-control" placeholder="4.5" min="1" max="5" step="0.1">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Emoji Icon</label>
+          <input type="text" id="prodEmoji" class="form-control" placeholder="📱">
+        </div>
+      </div>
+      <button class="btn-primary" onclick="saveProduct()">💾 Save Product</button>
+    </form>
+  </div>
+</div>
+
+<!-- INVOICE MODAL -->
+<div class="modal-overlay" id="invoiceModal">
+  <div class="modal invoice-modal" style="max-width:680px">
+    <div class="modal-header">
+      <div class="modal-title">🧾 Invoice</div>
+      <button class="modal-close" onclick="document.getElementById('invoiceModal').classList.remove('show')">✕</button>
+    </div>
+    <div id="invoiceContent"></div>
+    <button class="btn-primary" style="margin-top:20px" onclick="window.print()">🖨️ Print Invoice</button>
+  </div>
+</div>
+
+<!-- ===== TOAST NOTIFICATION ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== SCRIPTS ===== -->
+<script src="js/app.js"></script>
+<script>
+  // Patch: show admin menu if admin
+  const origUpdateNav = updateNavForUser;
+  updateNavForUser = function() {
+    origUpdateNav();
+    const adminItem = document.getElementById('adminMenuItem');
+    if (adminItem) {
+      adminItem.style.display = AppState.currentUser?.role === 'admin' ? 'flex' : 'none';
+    }
+  };
+
+  // Patch: open cart backdrop
+  const origOpenCart = openCart;
+  openCart = function() {
+    origOpenCart();
+    document.getElementById('cartBackdrop').style.display = 'block';
+  };
+  const origCloseCart = closeCart;
+  closeCart = function() {
+    origCloseCart();
+    document.getElementById('cartBackdrop').style.display = 'none';
+  };
+</script>
+
+</body>
+</html>
